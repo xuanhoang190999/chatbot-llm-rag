@@ -1,0 +1,86 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.13.35931.197
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Innova.ChatbotService.WebApi", "Innova.ChatbotService\Innova.ChatbotService.WebApi.csproj", "{CA2BD071-8B59-4B58-ACD1-0899BAAF6186}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{02EA681E-C7D8-13C7-8484-4AC65E1B71E8}"
+	ProjectSection(SolutionItems) = preProject
+		docker-compose.yml = docker-compose.yml
+		system-architecture = system-architecture
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "cores", "cores", "{96C1671F-AEFC-4AC1-ADCA-1531870C323F}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Innova.ChatbotService.Core", "Innova.ChatbotService.Core\Innova.ChatbotService.Core.csproj", "{4C605A32-5FAB-4E1A-B5D1-8C5457DE2AD6}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "apis", "apis", "{691E8D4B-348D-4B0E-9916-AD934A3E4186}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "applications", "applications", "{2D1406DA-2322-4932-A09E-121DE4053FF6}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "infrastructures", "infrastructures", "{7570553C-D2BC-45B3-A95F-76E84CA4425A}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "rags", "rags", "{4C0AC121-D9CF-45DA-83D3-F5DA51B33273}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "backend", "backend", "{75A2DC12-585F-4688-B91F-193D1C55EA7F}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "frontend", "frontend", "{E885B680-9DFF-41DF-ACD5-8762A98B766F}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Innova.ChatbotService.Application", "Innova.ChatbotService.Application\Innova.ChatbotService.Application.csproj", "{A61072DD-3707-47BE-A44A-984E6527CD91}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Innova.ChatbotService.Infrastructure", "Innova.ChatbotService.Infrastructure\Innova.ChatbotService.Infrastructure.csproj", "{F4F8463A-5304-4314-9E14-2D4E4300B3E3}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Rag", "Rag\Rag.csproj", "{D23A59F6-C625-4807-96F8-D35985C3C214}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Documents", "Documents", "{385BB781-09F7-4F56-9989-5A3A227C255E}"
+	ProjectSection(SolutionItems) = preProject
+		company.txt = company.txt
+	EndProjectSection
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{CA2BD071-8B59-4B58-ACD1-0899BAAF6186}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{CA2BD071-8B59-4B58-ACD1-0899BAAF6186}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{CA2BD071-8B59-4B58-ACD1-0899BAAF6186}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{CA2BD071-8B59-4B58-ACD1-0899BAAF6186}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4C605A32-5FAB-4E1A-B5D1-8C5457DE2AD6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4C605A32-5FAB-4E1A-B5D1-8C5457DE2AD6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4C605A32-5FAB-4E1A-B5D1-8C5457DE2AD6}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4C605A32-5FAB-4E1A-B5D1-8C5457DE2AD6}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A61072DD-3707-47BE-A44A-984E6527CD91}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A61072DD-3707-47BE-A44A-984E6527CD91}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A61072DD-3707-47BE-A44A-984E6527CD91}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A61072DD-3707-47BE-A44A-984E6527CD91}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F4F8463A-5304-4314-9E14-2D4E4300B3E3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F4F8463A-5304-4314-9E14-2D4E4300B3E3}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F4F8463A-5304-4314-9E14-2D4E4300B3E3}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F4F8463A-5304-4314-9E14-2D4E4300B3E3}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D23A59F6-C625-4807-96F8-D35985C3C214}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D23A59F6-C625-4807-96F8-D35985C3C214}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D23A59F6-C625-4807-96F8-D35985C3C214}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D23A59F6-C625-4807-96F8-D35985C3C214}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{CA2BD071-8B59-4B58-ACD1-0899BAAF6186} = {691E8D4B-348D-4B0E-9916-AD934A3E4186}
+		{96C1671F-AEFC-4AC1-ADCA-1531870C323F} = {75A2DC12-585F-4688-B91F-193D1C55EA7F}
+		{4C605A32-5FAB-4E1A-B5D1-8C5457DE2AD6} = {96C1671F-AEFC-4AC1-ADCA-1531870C323F}
+		{691E8D4B-348D-4B0E-9916-AD934A3E4186} = {75A2DC12-585F-4688-B91F-193D1C55EA7F}
+		{2D1406DA-2322-4932-A09E-121DE4053FF6} = {75A2DC12-585F-4688-B91F-193D1C55EA7F}
+		{7570553C-D2BC-45B3-A95F-76E84CA4425A} = {75A2DC12-585F-4688-B91F-193D1C55EA7F}
+		{4C0AC121-D9CF-45DA-83D3-F5DA51B33273} = {75A2DC12-585F-4688-B91F-193D1C55EA7F}
+		{A61072DD-3707-47BE-A44A-984E6527CD91} = {2D1406DA-2322-4932-A09E-121DE4053FF6}
+		{F4F8463A-5304-4314-9E14-2D4E4300B3E3} = {7570553C-D2BC-45B3-A95F-76E84CA4425A}
+		{D23A59F6-C625-4807-96F8-D35985C3C214} = {4C0AC121-D9CF-45DA-83D3-F5DA51B33273}
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {C481C396-306D-4A6F-8671-3241ED4BF144}
+	EndGlobalSection
+EndGlobal

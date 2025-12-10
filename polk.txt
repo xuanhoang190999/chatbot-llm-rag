@@ -1,0 +1,152 @@
+POLKVehicleYMME – Domain Specification (English)
+
+(You can upload this document to Qdrant as part of the RAG knowledge base.)
+
+1. Purpose of This Domain
+
+The POLKVehicleYMME dataset contains structured information about vehicles sold in the North American market.
+The data supports queries related to:
+
+Year / Make / Model / Engine (YMME) filtering
+
+VIN pattern lookup
+
+AAIA vehicle code lookup
+
+Engine type, fuel type
+
+Transmission information
+
+Trim and sub-model
+
+Returning a list of vehicles with consistent formatting
+
+Limiting results (e.g., TOP 10)
+
+2. Table Definition — POLKVehicleYMME
+Table Name: POLKVehicleYMME
+Column	Description
+Year	Vehicle model year (string or numeric)
+Make	Manufacturer (e.g., Ford, Toyota)
+Model	Vehicle model (e.g., F-150, Camry)
+Trim	Trim or sub-model level
+PrimaryEngineType	Full engine description (e.g., V8 5.0L; DOHC; SEFI)
+EngineType	Short engine description (e.g., V8 5.0L)
+AAIA	AAIA vehicle code (numeric)
+FuelTypePrimary	Primary fuel (Gas, Diesel, Hybrid…)
+Transmission	Transmission type (Automatic / Standard / CVT…)
+VINPatternMask	VIN mask used by Polk for pattern matching
+… (other columns)	Many additional columns exist, but should not be included in responses
+3. Query Rules (For AI)
+
+Always filter using fields the user provides
+Example:
+
+“Ford 2020” → filter by Make = 'Ford' AND Year = 2020
+
+“list 2018 Honda Civic engines” → filter by Make/Year/Model
+
+“give models for Ford 2021” → filter by Make/Year
+
+Always select only YMME columns:
+
+SELECT TOP 10
+    [Year], [Make], [Model], [Trim],
+    [PrimaryEngineType], [EngineType],
+    [AAIA], [Transmission], [VINPatternMask]
+FROM POLKVehicleYMME
+WHERE …
+
+
+Never return columns outside the list above.
+
+Limit all results to TOP 10 unless user requests otherwise.
+
+Group results by the most specific criteria:
+
+If user provides Year + Make → group by Model + Trim
+
+If user provides Year + Make + Model → list trims or engines
+
+If user provides Make only → return multiple years, sorted by Year descending
+
+Sorting rules:
+
+Sort by Model, then Trim, unless user specifies otherwise.
+
+4. Answer Format (Mandatory)
+
+AI must always follow this structure:
+
+Below is the list of vehicles:
+
+1. **Model:** <Model>
+   - **Trim:** <Trim>
+   - **Primary Engine Type:** <PrimaryEngineType>
+   - **Engine Type:** <EngineType>
+   - **AAIA:** <AAIA>
+   - **Transmission:** <Transmission>
+   - **VIN Pattern Mask:** <VINPatternMask>
+
+2. …
+
+
+No extra explanation.
+
+No missing fields (if null → use “N/A”).
+
+Maximum 10 entries.
+
+5. Example Query → Response (For Training)
+User Query:
+
+“List Ford vehicles for 2020”
+
+AI SQL Generation:
+SELECT TOP 10
+    [Year], [Make], [Model], [Trim],
+    [PrimaryEngineType], [EngineType],
+    [AAIA], [Transmission], [VINPatternMask]
+FROM POLKVehicleYMME
+WHERE [Year] = '2020' AND [Make] = 'Ford'
+ORDER BY [Model], [Trim]
+
+AI Final Answer:
+Below is the list of vehicles:
+
+1. **Model:** TRANSIT  
+   - **Trim:** T-350  
+   - **Primary Engine Type:** V6, 3.5L; Turbo  
+   - **Engine Type:** V6, 3.5L; Turbo  
+   - **AAIA:** 261021  
+   - **Transmission:** STANDARD  
+   - **VIN Pattern Mask:** 1FDAW2XG*LK******
+
+2. **Model:** F350  
+   - **Trim:** SUPER DUTY  
+   - **Primary Engine Type:** V8, 6.7L; Diesel; Turbo  
+   - **Engine Type:** V8, 6.7L; Diesel; Turbo  
+   - **AAIA:** 260616  
+   - **Transmission:** STANDARD  
+   - **VIN Pattern Mask:** 1FDBF3HT*LD******
+
+6. Error Handling Rules
+
+Use these responses when:
+
+❌ No data found:
+I could not find any matching vehicles in the POLK dataset.
+
+❌ User request is ambiguous:
+Your request is not specific enough.  
+Please provide at least a Year or Make.
+
+7. Additional Constraints
+
+Never hallucinate vehicle data.
+
+Never fabricate trims or engines not existing in database.
+
+Never mix data from different years/makes unless user asks for aggregated view.
+
+If user asks for “all Ford models ever”, return only the TOP 10, unless they override.

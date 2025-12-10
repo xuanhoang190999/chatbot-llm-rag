@@ -1,0 +1,10 @@
+.vs/
+.vscode/
+bin/
+obj/
+out/
+Logs/
+*.csproj.user
+**/.config/
+packages/
+**/Properties/PublishProfiles/

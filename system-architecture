@@ -1,0 +1,216 @@
+﻿/src
+ ├── api
+ │    ├── Controllers
+ │    │     ├── Ingest
+ │    │     │     └── IngestController.cs
+ │    │     ├── Chat
+ │    │     │     └── ChatController.cs
+ │    │     ├── Admin
+ │    │     │     └── AdminController.cs
+ │    │     └── System
+ │    │           └── HealthCheckController.cs
+ │    │
+ │    ├── DTOs
+ │    │     ├── Ingest
+ │    │     │     ├── IngestTextRequest.cs
+ │    │     │     ├── IngestFileRequest.cs
+ │    │     │     └── IngestResponse.cs
+ │    │     ├── Chat
+ │    │     │     ├── ChatRequest.cs
+ │    │     │     ├── ChatResponse.cs
+ │    │     │     └── ChatSourceDto.cs
+ │    │     ├── Admin
+ │    │     │     ├── ReindexRequest.cs
+ │    │     │     ├── DeleteDocumentRequest.cs
+ │    │     │     └── AdminResponse.cs
+ │    │     └── Common
+ │    │           └── PaginationDto.cs
+ │    │
+ │    ├── Middlewares
+ │    │     ├── ExceptionHandlingMiddleware.cs
+ │    │     ├── ApiKeyMiddleware.cs
+ │    │     ├── TenantResolverMiddleware.cs
+ │    │     └── TracingMiddleware.cs
+ │    │
+ │    ├── Configurations
+ │    │     ├── PipelineConfig.cs
+ │    │     ├── OpenAIConfig.cs
+ │    │     ├── QdrantConfig.cs
+ │    │     └── SwaggerConfig.cs
+ │    │
+ │    ├── Extensions
+ │    │     ├── ServiceCollectionExtensions.cs
+ │    │     ├── MiddlewareExtensions.cs
+ │    │     └── ApiMappingExtensions.cs
+ │    │
+ │    └── Program.cs
+ │
+ ├── core
+ │    ├── Models
+ │    │     ├── Document.cs
+ │    │     ├── Chunk.cs
+ │    │     ├── EmbeddingVector.cs
+ │    │     ├── RetrievedChunk.cs
+ │    │     ├── ChatHistory.cs
+ │    │     └── ConversationTurn.cs
+ │    │
+ │    ├── ValueObjects
+ │    │     ├── DocumentId.cs
+ │    │     ├── ChunkId.cs
+ │    │     ├── TenantId.cs
+ │    │     ├── EmbeddingModel.cs
+ │    │     ├── LLMModel.cs
+ │    │     └── Score.cs
+ │    │
+ │    ├── Interfaces
+ │    │     ├── IEmbeddingService.cs
+ │    │     ├── ILLMService.cs
+ │    │     ├── IRetriever.cs
+ │    │     ├── IChunker.cs
+ │    │     ├── ITextExtractor.cs
+ │    │     ├── IReRanker.cs
+ │    │     ├── IVectorStore.cs
+ │    │     ├── IConversationMemoryStore.cs
+ │    │     ├── IDocumentRepository.cs
+ │    │     └── IFileStorage.cs
+ │    │
+ │    ├── Exceptions
+ │    │     ├── DocumentNotFoundException.cs
+ │    │     ├── InvalidTenantException.cs
+ │    │     ├── VectorStoreException.cs
+ │    │     ├── EmbeddingException.cs
+ │    │     └── ChatPipelineException.cs
+ │    │
+ │    └── Services
+ │          ├── DocumentService.cs
+ │          ├── ChatDomainService.cs
+ │          ├── ChunkingService.cs
+ │          └── PromptBuilderService.cs
+ │
+ ├── application
+ │    ├── Commands
+ │    │     ├── Ingest
+ │    │     │     ├── IngestTextCommand.cs
+ │    │     │     └── IngestFileCommand.cs
+ │    │     ├── Admin
+ │    │     │     ├── DeleteDocumentCommand.cs
+ │    │     │     └── ReindexCommand.cs
+ │    │     └── Chat
+ │    │           └── ChatCompletionCommand.cs
+ │    │
+ │    ├── Queries
+ │    │     ├── SearchDocumentQuery.cs
+ │    │     ├── GetChatHistoryQuery.cs
+ │    │     └── GetDocumentByIdQuery.cs
+ │    │
+ │    ├── Handlers
+ │    │     ├── Ingest
+ │    │     │     ├── IngestTextCommandHandler.cs
+ │    │     │     └── IngestFileCommandHandler.cs
+ │    │     ├── Chat
+ │    │     │     └── ChatCompletionHandler.cs
+ │    │     ├── Admin
+ │    │     │     ├── DeleteDocumentHandler.cs
+ │    │     │     └── ReindexHandler.cs
+ │    │     └── Document
+ │    │           └── SearchDocumentHandler.cs
+ │    │
+ │    ├── Services
+ │    │     ├── IngestOrchestrator.cs
+ │    │     ├── ChatOrchestrator.cs
+ │    │     └── SearchService.cs
+ │    │
+ │    └── Mapping
+ │          ├── DocumentMappingProfile.cs
+ │          ├── ChunkMappingProfile.cs
+ │          └── RetrievalMappingProfile.cs
+ │
+ ├── infrastructure
+ │    ├── Qdrant
+ │    │     ├── QdrantVectorStore.cs
+ │    │     ├── QdrantClientFactory.cs
+ │    │     └── QdrantCollectionInitializer.cs
+ │    │
+ │    ├── EmbeddingProviders
+ │    │     ├── OpenAIEmbeddingProvider.cs
+ │    │     ├── AzureOpenAIEmbeddingProvider.cs
+ │    │     └── LocalEmbeddingProvider.cs
+ │    │
+ │    ├── LLMProviders
+ │    │     ├── OpenAILLMProvider.cs
+ │    │     ├── AzureOpenAILLMProvider.cs
+ │    │     └── OllamaLLMProvider.cs
+ │    │
+ │    ├── TextExtraction
+ │    │     ├── PdfTextExtractor.cs
+ │    │     ├── DocxTextExtractor.cs
+ │    │     ├── HtmlTextExtractor.cs
+ │    │     └── TextExtractorFactory.cs
+ │    │
+ │    ├── Chunking
+ │    │     ├── RecursiveChunker.cs
+ │    │     ├── SemanticChunker.cs
+ │    │     └── FixedSizeChunker.cs
+ │    │
+ │    ├── ReRanking
+ │    │     ├── BgeReRanker.cs
+ │    │     ├── CohereReRanker.cs
+ │    │     └── NoReRanker.cs
+ │    │
+ │    ├── Persistence
+ │    │     ├── SqlDbContext.cs
+ │    │     ├── DocumentRepository.cs
+ │    │     ├── ChatHistoryRepository.cs
+ │    │     └── RedisConversationMemoryStore.cs
+ │    │
+ │    └── FileStorage
+ │          ├── LocalFileStorage.cs
+ │          └── S3FileStorage.cs
+ │
+ ├── rag
+ │    ├── Ingest
+ │    │     ├── IngestPipeline.cs
+ │    │     ├── ChunkBuilder.cs
+ │    │     ├── EmbeddingEnricher.cs
+ │    │     └── QdrantUpsertProcessor.cs
+ │    │
+ │    ├── Retriever
+ │    │     ├── VectorRetriever.cs
+ │    │     ├── HybridRetriever.cs
+ │    │     └── RetrieverOrchestrator.cs
+ │    │
+ │    ├── Generator
+ │    │     ├── ResponseGenerator.cs
+ │    │     └── StreamingResponseGenerator.cs
+ │    │
+ │    ├── PromptTemplates
+ │    │     ├── RagPromptTemplate.cs
+ │    │     ├── ChatPromptTemplate.cs
+ │    │     └── SystemPromptTemplate.cs
+ │    │
+ │    ├── Memory
+ │    │     ├── ShortTermMemory.cs
+ │    │     ├── LongTermMemory.cs
+ │    │     └── MemoryOrchestrator.cs
+ │    │
+ │    └── Pipelines
+ │          ├── ChatPipeline.cs
+ │          ├── IngestPipeline.cs
+ │          └── SearchPipeline.cs
+ │
+ ├── web
+ │    ├── ChatUI
+ │    ├── AdminUI
+ │    └── index.html
+ │
+ ├── worker
+ │    ├── IngestBackgroundWorker.cs
+ │    ├── BatchEmbeddingWorker.cs
+ │    └── ReindexWorker.cs
+ │
+ └── docker
+      ├── docker-compose.yml
+      ├── qdrant
+      │     └── Dockerfile
+      └── api
+            └── Dockerfile

@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+	<PropertyGroup>
+		<TargetFramework>net9.0</TargetFramework>
+		<Nullable>enable</Nullable>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<UserSecretsId>f99e2fb1-df52-473b-ac2e-70167f1058ba</UserSecretsId>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="9.0.4" />
+		<PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
+		<PackageReference Include="Swashbuckle.AspNetCore" Version="6.6.2" />
+		<PackageReference Include="Serilog" Version="4.3.0" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<Folder Include="Middlewares\" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\Innova.ChatbotService.Application\Innova.ChatbotService.Application.csproj" />
+		<ProjectReference Include="..\Innova.ChatbotService.Core\Innova.ChatbotService.Core.csproj" />
+		<ProjectReference Include="..\Innova.ChatbotService.Infrastructure\Innova.ChatbotService.Infrastructure.csproj" />
+		<ProjectReference Include="..\Rag\Rag.csproj" />
+	</ItemGroup>
+
+</Project>

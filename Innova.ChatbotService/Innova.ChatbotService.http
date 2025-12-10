@@ -1,0 +1,6 @@
+@Innova.ChatbotService_HostAddress = http://localhost:5245
+
+GET {{Innova.ChatbotService_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
